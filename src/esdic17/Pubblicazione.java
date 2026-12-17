@@ -20,11 +20,11 @@ public class Pubblicazione {
 		boolean ancora = true;
 		
 		do {
-			if (nome.length() > 5) {
+			if (nome.length() >= 3) {
 				this.nome = nome;
 				ancora = false;
 			} else {
-				System.out.println("Il nome deve avere almeno 5 caratteri.");
+				System.out.println("Il nome deve avere almeno 3 caratteri.");
 				System.out.print("Inserisci il nome della pubblicazione: ");
 				nome = inputTesti.nextLine();
 			}
@@ -112,7 +112,7 @@ public class Pubblicazione {
 				this.copieVendute = copieVendute;
 				ancora = false;
 			} else {
-				System.out.println("Le copie vendute devono essere tra 0 e " + this.copieRicevute + ".");
+				System.out.println("Le copie vendute devono essere tra 0 e " + getCopieRicevute() + ".");
 				System.out.print("Inserisci il numero di copie vendute: ");
 				copieVendute = inputNumeri.nextInt();
 			}
@@ -130,14 +130,12 @@ public class Pubblicazione {
 	}
 	
 	public double getGuadagnoNetto() {
-		return getCopieVendute() * prezzo * (aggio / 100);
+		return getCopieVendute() * getPrezzo() * (getAggio() / 100);
 	}
 	
 	public void stampaRiepilogoSingolo() {
 		System.out.println("Nome della pubblicazione: " + getNome());
 		System.out.println("Copie ricevute: " + getCopieRicevute());
-		System.out.println("Prezzo: " + getPrezzo());
-		System.out.println("Aggio: " + getAggio() + "%");
 		System.out.println("Copie vendute: " + getCopieVendute());
 		System.out.println("Copie rese: " + getCopieRese());
 		System.out.println("Guadagno netto: " + getGuadagnoNetto() + "€");

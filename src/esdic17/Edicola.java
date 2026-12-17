@@ -20,7 +20,7 @@ public class Edicola {
 				
 				Pubblicazione miaPubblicazione = new Pubblicazione();
 				
-				System.out.print("Inserisci il nome della pubblicazione (almeno 5 caratteri): "); // le regole vanno presentate sempre prima dell'input
+				System.out.print("Inserisci il nome della pubblicazione (almeno 3 caratteri): "); // le regole vanno presentate sempre prima dell'input
 				miaPubblicazione.setNome(inputTesti.nextLine());
 				
 				
@@ -47,7 +47,7 @@ public class Edicola {
 					guadagnoComplessivo += miaPubblicazione.getGuadagnoNetto();
 				}
 				
-				System.out.println("Guadagno netto complessivo: " + guadagnoComplessivo);
+				System.out.println("Guadagno netto complessivo: " + (Math.round(100 * guadagnoComplessivo)) / 100.0 + "€.");
 				
 				
 			} else {
