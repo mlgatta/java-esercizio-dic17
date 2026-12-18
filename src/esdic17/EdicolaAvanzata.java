@@ -154,11 +154,12 @@ public class EdicolaAvanzata {
 			campo = inputNumeri.nextInt();
 
 			switch (campo) {
-				case 1 -> {
+				case 1:
 					System.out.print("Nuovo nome: ");
 					p.setNome(inputTesti.nextLine());
-				}
-				case 2 -> {
+					break;
+				
+				case 2:
 					System.out.print("Nuove copie ricevute: ");
 					int nuoveRic = inputNumeri.nextInt();
 					p.setCopieRicevute(nuoveRic);
@@ -166,21 +167,29 @@ public class EdicolaAvanzata {
 						System.out.println("Attenzione: le copie vendute superavano le nuove copie ricevute. Aggiornale:");
 						p.setCopieVendute(nuoveRic);
 					}
-				}
-				case 3 -> {
+					break;
+				
+				case 3:
 					System.out.print("Nuovo prezzo: ");
 					p.setPrezzo(inputNumeri.nextInt());
-				}
-				case 4 -> {
+					break;
+					
+				case 4:
 					System.out.print("Nuovo aggio %: ");
 					p.setAggio(inputNumeri.nextDouble());
-				}
-				case 5 -> {
+					break;
+					
+				case 5:
 					System.out.print("Nuove copie vendute (0 - " + p.getCopieRicevute() + "): ");
 					p.setCopieVendute(inputNumeri.nextInt());
-				}
-				case 0 -> System.out.println("Modifiche salvate.");
-				default -> System.out.println("Campo non valido.");
+					break;
+					
+				case 0:
+					System.out.println("Modifiche salvate.");
+					break;
+					
+				default:
+					System.out.println("Campo non valido.");
 			}
 		} while (campo != 0);
 	}
