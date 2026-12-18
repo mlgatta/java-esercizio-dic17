@@ -16,7 +16,7 @@ public class Pubblicazione {
 	// ----------------------------------------------------
 	
 	public void setNome(String nome) {
-		// regola: minimo 10 caratteri
+		// regola: minimo 3 caratteri
 		boolean ancora = true;
 		
 		do {
@@ -47,7 +47,7 @@ public class Pubblicazione {
 				this.copieRicevute = copieRicevute;
 				ancora = false;
 			} else {
-				System.out.println("Le copie ricevute non possono essere un numero <= 0.");
+				System.out.println("Le copie ricevute devono essere un numero maggiore di 0.");
 				System.out.print("Inserisci il numero di copie ricevute: ");
 				copieRicevute = inputNumeri.nextInt();
 			}
@@ -91,7 +91,7 @@ public class Pubblicazione {
 				this.aggio = aggio;
 				ancora = false;
 			} else {
-				System.out.println("La percentuale dell'aggio deve essere tra il 5% e il 20% di guadagno.");
+				System.out.println("La percentuale dell'aggio deve essere tra il 5% e il 20%.");
 				System.out.print("Inserisci la percentuale di aggio: ");
 				aggio = inputNumeri.nextDouble();
 			}
@@ -105,7 +105,7 @@ public class Pubblicazione {
 	// ----------------------------------------------------
 	
 	public void setCopieVendute(int copieVendute) {
-		// regola: le copie vendute non possono essere un valore negativo
+		// regola: le copie vendute non possono essere un valore negativo e non possono superare il numero delle copie ricevute
 		boolean ancora = true;
 		do {
 			if (copieVendute >= 0 && copieVendute <= getCopieRicevute()) {
@@ -134,11 +134,11 @@ public class Pubblicazione {
 	}
 	
 	public void stampaRiepilogoSingolo() {
-		System.out.println("Nome della pubblicazione: " + getNome());
+		System.out.println("\nNome della pubblicazione: " + getNome());
 		System.out.println("Copie ricevute: " + getCopieRicevute());
 		System.out.println("Copie vendute: " + getCopieVendute());
 		System.out.println("Copie rese: " + getCopieRese());
-		System.out.println("Guadagno netto: " + getGuadagnoNetto() + "€");
+		System.out.println();
 	}
 	
 }
